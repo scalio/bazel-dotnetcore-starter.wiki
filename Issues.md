@@ -4,7 +4,7 @@
 
 Solution:
 
-1. Make sure [MSYS2](https://docs.bazel.build/versions/master/install-windows.html#2-install-the-prerequisites) is installed along with git package.
+1. Make sure [MSYS2](https://docs.bazel.build/versions/master/install-windows.html#2-install-the-prerequisites) is installed along with it’s git package.
 
 2. Check git from MSYS2 is the first one in the path:
 
