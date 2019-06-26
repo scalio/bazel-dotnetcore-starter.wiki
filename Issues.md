@@ -1,0 +1,18 @@
+# Issues
+
+## Error cloning rules when using `git_repository` on Windows
+
+Solution:
+
+1. Make sure [MSYS2](https://docs.bazel.build/versions/master/install-windows.html#2-install-the-prerequisites) is installed along with git package.
+
+2. Check git from MSYS2 is the first one in the path:
+
+```
+where git
+C:\msys64\usr\bin\git.exe
+C:\Program Files\Git\cmd\git.exe
+C:\Program Files\Git\mingw64\bin\git.exe
+```
+
+If not, rearrange PATH environment variable values (Start → type "env" → Edit the system environment variables → Click "Environment Variables...") and make sure path to `msys64\usr\bin` comes first.
