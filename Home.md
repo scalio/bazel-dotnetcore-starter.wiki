@@ -2,6 +2,10 @@
 
 ## Error cloning rules when using `git_repository` on Windows
 
+Related issues:
+
+- https://github.com/bazelbuild/bazel/issues/5265
+
 Solution:
 
 1. Make sure [MSYS2](https://docs.bazel.build/versions/master/install-windows.html#2-install-the-prerequisites) is installed along with it’s git package.
