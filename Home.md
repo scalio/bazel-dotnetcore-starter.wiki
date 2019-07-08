@@ -22,3 +22,25 @@ C:\Program Files\Git\mingw64\bin\git.exe
 ```
 
 If not, rearrange PATH environment variable values (Start → type "env" → Edit the system environment variables → Click "Environment Variables...") and make sure path to `msys64\usr\bin` comes first.
+
+## Build error SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE
+
+When start build dotnet project get following error
+
+```
+INFO: Analyzed target //:bin (1 packages loaded, 1 target configured).
+INFO: Found 1 target...
+ERROR: C:/users/max/_bazel_max/x72jrr46/external/io_bazel_rules_dotnet/dotnet/tools/common/BUILD:3:1: C++ compilation of rule '@io_bazel_rules_dotnet//dotnet/tools/common:common' failed (Exit 2)
+external/io_bazel_rules_dotnet/dotnet/tools/common/manifest.c(102): error C2065: 'SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE': undeclared identifier
+Target //:bin failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 79.104s, Critical Path: 19.20s
+INFO: 1 process: 1 local.
+FAILED: Build did NOT complete successfully
+FAILED: Build did NOT complete successfully
+```
+
+Related :
+- https://docs.bazel.build/versions/master/install-windows.html#problem-bazel-does-not-find-visual-studio-or-visual-c
+
+Error occurs when you have multiple instances of Visual Studio / various versions of the Windows SDK and one of them is earlier than 2014, this case bazel try to build with older version and gives this error.
