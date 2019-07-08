@@ -44,3 +44,5 @@ Related :
 - https://docs.bazel.build/versions/master/install-windows.html#problem-bazel-does-not-find-visual-studio-or-visual-c
 
 Error occurs when you have multiple instances of Visual Studio / various versions of the Windows SDK and one of them is earlier than 2014, this case bazel try to build with older version and gives this error.
+
+Fix is the same as for [related issue](https://docs.bazel.build/versions/master/install-windows.html#problem-bazel-does-not-find-visual-studio-or-visual-c), add `BAZEL_VC` which points to the latest Visual Studio compiler.
