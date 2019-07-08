@@ -48,4 +48,4 @@ Error occurs when you have multiple instances of Visual Studio / various version
 Fix is the same as for [related issue](https://docs.bazel.build/versions/master/install-windows.html#problem-bazel-does-not-find-visual-studio-or-visual-c), add `BAZEL_VC` which points to the latest Visual Studio compiler.
 
 ## Build error .../Tools/MSVC (No such file or directory)
-If you got this error even after visual studio installation and setting up `BAZEL_VC` variable, make sure you checked (Desktop development with C++ workload)[https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio?view=vs-2019]. 
+If you got this error even after visual studio installation and setting up `BAZEL_VC` variable, make sure you checked [Desktop development with C++ workload](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio?view=vs-2019). 
