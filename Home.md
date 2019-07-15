@@ -62,4 +62,5 @@ Following the steps to build this tool
 + add this folder to `PATH` environment
 
 Now you can add nugets to bazel workspace as following `nuget2bazel  add -p c:/dev/scalio/bazel/bazel-dotnetcore-starter ninject 3.3.0`
-+ 
+
+TBD : Probably tool could be build by bazrel itself, for now couldn't figure out how.
