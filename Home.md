@@ -49,3 +49,17 @@ Fix is the same as for [related issue](https://docs.bazel.build/versions/master/
 
 ## Build error .../Tools/MSVC (No such file or directory)
 If you got this error even after visual studio installation and setting up `BAZEL_VC` variable, make sure you checked [Desktop development with C++ workload](https://docs.microsoft.com/en-us/visualstudio/install/modify-visual-studio?view=vs-2019). 
+
+## Add nuget packages
+
+To add nuget packages it is recommended to use [nuget2bazel](https://github.com/bazelbuild/rules_dotnet/blob/master/tools/nuget2bazel/README.rst) tool. It is not clear from documentation how to build this tool. 
+
+Following the steps to build this tool
++ clone [rules_dotnet](https://github.com/bazelbuild/rules_dotnet) repo
++ move to the `tools/nuget2bazel` folder
++ run build `dotnet publish -c Release -r win10-x64` full list of supported runtimes is [here](https://docs.microsoft.com/en-us/dotnet/core/rid-catalog)
++ copy  build output from `tools\nuget2bazel\bin\Release\netcoreapp2.1\win10-x64` to some folder
++ add this folder to `PATH` environment
+
+Now you can add nugets to bazel workspace as following `nuget2bazel  add -p c:/dev/scalio/bazel/bazel-dotnetcore-starter ninject 3.3.0`
++ 
