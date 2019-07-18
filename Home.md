@@ -95,5 +95,5 @@ Try to [install GZip manually](https://github.com/bazelbuild/rules_dotnet/issues
 
 Confirm python installed and set in PATH by typing `python --version` in console if nothing happens or error try to reinstall pyhon and set it in PATH
 
-In case of some network error try to run build as admin.
+In case of some network errors try to run build in `cmder` not powershell.
 
