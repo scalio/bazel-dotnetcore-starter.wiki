@@ -64,3 +64,36 @@ Following the steps to build this tool
 Now you can add nugets to bazel workspace as following `nuget2bazel  add -p c:/dev/scalio/bazel/bazel-dotnetcore-starter ninject 3.3.0`
 
 TBD : Probably tool could be build by bazrel itself, for now couldn't figure out how.
+
+## Nuget metapackeges
+
+`nuget2bazel` tools is not handle [nuget metapackages](https://docs.microsoft.com/en-us/dotnet/core/packages)
+For example if you want to create asp net core app you would like add asp net core libraries as follow 
+`nuget2bazel  add Microsoft.AspNetCore.App 2.2.6` but it will generate (bazel version 0.28.0)
+```
+nuget_package(
+    name = "microsoft.aspnetcore.app",
+    core_lib = {
+        "netcoreapp2.0": "lib/netstandard2.0/Microsoft.AspNetCore.dll",
+        "netcoreapp2.1": "lib/netstandard2.0/Microsoft.AspNetCore.dll",
+    },
+    package = "microsoft.aspnetcore.app",
+    sha256 = "474cf2813b91b62a291ef99845b6839049a2a2a8498b21ca7e404686930dfd6e",
+    version = "2.2.0",
+)
+```
+The problem here there is no dependencies on other packages though they should be.
+See [issue](https://github.com/bazelbuild/rules_dotnet/issues/137)
+
+How to add manually  `asp net core` libraries see `AspNetCore` folder
+
+## Build error GZip tool not found
+
+Try to [install GZip manually](https://github.com/bazelbuild/rules_dotnet/issues/136) and add it to PATH
+
+## Errors during execution of container_pull / docker_image rules
+
+Confirm python installed and set in PATH by typing `python --version` in console if nothing happens or error try to reinstall pyhon and set it in PATH
+
+In case of some network error try to run build as admin.
+
