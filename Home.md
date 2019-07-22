@@ -97,3 +97,9 @@ Confirm python installed and set in PATH by typing `python --version` in console
 
 In case of some network errors try to run build in `cmder` not `powershell`.
 
+
+## Using linux subsystem on windows
+
+If you encounter `DOTNET_CLI_HOME` missing error, [use flag](https://github.com/bazelbuild/rules_dotnet/issues/103) `--spawn_strategy=standalone` 
+
+Also see how to [setup and connect docker in wsl](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly). 
