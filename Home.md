@@ -103,3 +103,7 @@ In case of some network errors try to run build in `cmder` not `powershell`.
 If you encounter `DOTNET_CLI_HOME` missing error, [use flag](https://github.com/bazelbuild/rules_dotnet/issues/103) `--spawn_strategy=standalone` 
 
 Also see how to [setup and connect docker in wsl](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly). 
+
+## CreateProcessW("cat" error on windows 
+
+This could be [resolved](https://github.com/bazelbuild/rules_docker/issues/1016) by installing additional unix tools during git install
